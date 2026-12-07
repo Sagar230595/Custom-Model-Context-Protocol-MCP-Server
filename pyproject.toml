@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mcp-gov-finance"
+version = "1.0.0"
+description = "Security-first Custom Model Context Protocol (MCP) server for federal financial & procurement datasets with Pydantic validation, granular read-only default permissioning, immutable audit logging, and human-in-the-loop write confirmation."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+    "mcp>=2.3.0",
+    "pydantic>=2.12.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "fpdf2>=2.8.0",
+]
+
+[project.scripts]
+mcp-gov-finance = "mcp_gov_finance.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
